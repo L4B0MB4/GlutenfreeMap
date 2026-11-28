@@ -142,3 +142,4 @@ dialog h2 { margin-top: 0; }
 
 .summary { background: var(--card, rgba(127,127,127,.08)); border-left: 3px solid var(--c-high); border-radius: 8px; padding: 10px 12px; margin-bottom: 4px; line-height: 1.45; }
 .consent .btn { width: 100%; margin-top: 8px; }
+.src-link { display: inline-block; font-size: 13px; margin: 2px 0 6px; }

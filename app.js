@@ -10,8 +10,8 @@ const I18N = {
     lvl_dedicated: "100 % glutenfrei", lvl_options: "Glutenfreie Optionen", lvl_mentioned: "Glutenfrei erwähnt", lvl_none: "Kein Angebot bekannt",
     celiac: "Zöliakie-Sicherheit", strength_low: "Datenlage: gering", strength_medium: "Datenlage: mittel", strength_high: "Datenlage: gut",
     why: p => `Warum ${p} %?`, whyText: "Die Einschätzung kombiniert alle gefundenen Hinweise. Grün erhöht, rot senkt die Sicherheit.",
-    owner: "Antwort des Betriebs:",
-    summaryTitle: "Zusammenfassung der Rezensionen", summaryNote: "Automatisch von einer lokalen KI (Qwen3) in eigenen Worten zusammengefasst – kann Fehler enthalten.",
+    owner: "Antwort des Betriebs:", onSite: "Auf der Website ansehen ↗",
+    summaryTitle: "Was Rezensionen sagen", summaryNote: "Google-Rezensionen, automatisch von einer lokalen KI (Qwen3) in eigenen Worten zusammengefasst – kann Fehler enthalten.",
     consentTitle: "Bitte kurz lesen", consentOk: "Verstanden",
     consentText: "Diese Karte wertet Rezensionen, Speisekarten und OpenStreetMap automatisch aus. Die Prozentzahlen und Texte beruhen auf Erfahrungen anderer Gäste und sind keine Garantie in irgendeiner Form – weder dafür, dass ein Lokal glutenfrei kocht, noch dass es für Zöliakie sicher ist.",
     consentAi: "Die Zusammenfassungen der Rezensionen schreibt ein kleines KI-Modell, das lokal läuft. Es kann sich irren oder Dinge falsch gewichten.",
@@ -43,8 +43,8 @@ const I18N = {
     lvl_dedicated: "100 % gluten-free", lvl_options: "Gluten-free options", lvl_mentioned: "Gluten-free mentioned", lvl_none: "No known offer",
     celiac: "Celiac safety", strength_low: "Evidence: thin", strength_medium: "Evidence: moderate", strength_high: "Evidence: strong",
     why: p => `Why ${p} %?`, whyText: "The estimate combines every signal found. Green raises, red lowers the safety.",
-    owner: "Reply from the business:",
-    summaryTitle: "Summary of the reviews", summaryNote: "Written automatically by a local AI model (Qwen3) in its own words – may contain mistakes.",
+    owner: "Reply from the business:", onSite: "See it on the website ↗",
+    summaryTitle: "What reviews say", summaryNote: "Google reviews, summarized automatically by a local AI model (Qwen3) in its own words – may contain mistakes.",
     consentTitle: "Please read first", consentOk: "Understood",
     consentText: "This map analyses reviews, menus and OpenStreetMap automatically. The percentages and texts are based on other guests' experiences and are not a guarantee of any kind – neither that a place cooks gluten-free nor that it is safe for celiac disease.",
     consentAi: "The review summaries are written by a small AI model running locally. It can be wrong or weigh things incorrectly.",
@@ -193,9 +193,13 @@ function openDetail(p, fly) {
   const why = p.why.map(r => {
     const cls = r.effect > 0 ? "up" : r.effect < 0 ? "down" : "neutral";
     const eff = r.effect > 0 ? "▲" : r.effect < 0 ? "▼" : "•";
-    const quotes = (r.examples || []).map(q => q.startsWith("[Betrieb] ")
-      ? `<q><span class="muted">${esc(T.owner)}</span> ${esc(q.slice(10))}</q>`
-      : `<q>${esc(q)}</q>`).join("");
+    const quotes = (r.examples || []).map((q, i) => {
+      const u = (r.urls || [])[i];
+      const link = u ? ` <a class="src-link" target="_blank" rel="noopener" href="${esc(u)}">${esc(T.onSite)}</a>` : "";
+      return q.startsWith("[Betrieb] ")
+        ? `<q><span class="muted">${esc(T.owner)}</span> ${esc(q.slice(10))}</q>${link}`
+        : `<q>${esc(q)}</q>${link}`;
+    }).join("");
     return `<li><div class="sig"><span>${esc(T.sig[r.signal] || r.signal)} <span class="muted">${T.times(r.count)}</span></span>
       <span class="eff ${cls}">${eff}</span></div>${quotes}</li>`;
   }).join("");
