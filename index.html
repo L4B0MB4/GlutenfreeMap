@@ -3,50 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f6f43">
+  <meta name="theme-color" content="#1f6f43" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141a16" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Glutenfrei essen: Restaurants, Cafés und Bäckereien mit glutenfreiem Angebot und Einschätzung für Zöliakie.">
   <title>Glutenfrei Karte</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
-<body>
-  <div id="map" aria-label="Karte"></div>
+<body data-sheet="peek">
+  <div id="map" role="region" data-i18n-label="mapLabel"></div>
 
   <header class="topbar">
-    <label class="search">
+    <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-      <input id="q" type="search" autocomplete="off" data-i18n-ph="search">
-    </label>
-    <button id="locate" class="icon-btn" data-i18n-title="locate" aria-label="locate">
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest"
+             data-i18n-ph="search" data-i18n-label="search">
+      <button id="q-clear" class="clear" type="button" hidden data-i18n-title="clearSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z"/></svg>
+      </button>
+    </div>
+    <button id="locate" class="icon-btn" type="button" data-i18n-title="locate">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
     </button>
-    <button id="info-btn" class="icon-btn" aria-label="Info">
+    <button id="info-btn" class="icon-btn" type="button" data-i18n-title="about">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
     </button>
+    <ul id="suggest" class="suggest" role="listbox" hidden data-i18n-label="suggestions"></ul>
   </header>
 
-  <nav class="chips" id="chips" aria-label="Filter"></nav>
+  <nav class="chips" id="chips" data-i18n-label="filters"></nav>
 
-  <section id="sheet" class="sheet" data-state="peek" aria-live="polite">
-    <button class="handle" id="handle" aria-label="Liste ein-/ausklappen"><span></span></button>
-    <div id="list-view">
-      <div class="sheet-head">
-        <h1 id="count"></h1>
-        <select id="sort" aria-label="Sortierung">
-          <option value="celiac" data-i18n="sortCeliac"></option>
-          <option value="distance" data-i18n="sortDistance"></option>
-        </select>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <section id="sheet" class="sheet" data-state="peek" data-i18n-label="listLabel">
+    <div class="grab" id="grab">
+      <button class="handle" id="handle" type="button" data-i18n-title="toggleSheet" aria-expanded="false"><span></span></button>
+    </div>
+    <div id="list-view" class="pane">
+      <div class="sheet-head drag-zone">
+        <h1 id="count" aria-live="polite"></h1>
+        <label class="sort"><span class="sr" data-i18n="sortLabel"></span>
+          <select id="sort">
+            <option value="celiac" data-i18n="sortCeliac"></option>
+            <option value="distance" data-i18n="sortDistance"></option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="legend-row" id="legend-row" data-i18n-title="legendMore"></button>
+      <div id="where" class="where" hidden>
+        <p class="where-title" data-i18n="whereTitle"></p>
+        <button type="button" class="btn primary near" id="near-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span data-i18n="nearMe"></span>
+        </button>
+        <div class="cities" id="cities"></div>
       </div>
       <ul id="list" class="list"></ul>
     </div>
-    <article id="detail" hidden></article>
+    <article id="detail" class="pane" hidden></article>
   </section>
 
   <dialog id="info">
     <form method="dialog">
-      <h2 data-i18n="aboutTitle"></h2>
+      <h2 data-i18n="aboutTitle" tabindex="-1" autofocus></h2>
       <p data-i18n="aboutText"></p>
       <h3 data-i18n="legend"></h3>
       <ul class="legend" id="legend"></ul>
@@ -54,13 +77,18 @@
       <p data-i18n="howText"></p>
       <p id="coverage" class="muted"></p>
       <p class="warn" data-i18n="disclaimer"></p>
+      <div class="lang" role="group" data-i18n-label="language">
+        <span data-i18n="language"></span>
+        <button type="button" class="btn small" data-lang="de">Deutsch</button>
+        <button type="button" class="btn small" data-lang="en">English</button>
+      </div>
       <button class="btn" data-i18n="close"></button>
     </form>
   </dialog>
 
-  <dialog id="consent" class="consent">
+  <dialog id="consent" class="consent" aria-labelledby="consent-title">
     <form method="dialog">
-      <h2 data-i18n="consentTitle"></h2>
+      <h2 id="consent-title" data-i18n="consentTitle"></h2>
       <p data-i18n="consentText"></p>
       <p data-i18n="consentAi"></p>
       <p class="warn" data-i18n="consentAsk"></p>
@@ -70,6 +98,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
