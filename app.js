@@ -42,6 +42,15 @@ const I18N = {
     sf_online: "Online", sf_local: "Vor Ort", sf_bw: "Baden-Württemberg",
     shopsCount: n => n === 1 ? "1 Shop" : `${n} Shops`, shopsNone: "Keine Shops für diese Auswahl.",
     toShop: "Zum Onlineshop ↗", shopWeb: "Website ↗", shopSrc: "Empfehlung auf zoeliakie-austausch.de ↗",
+    sf_gf_only: "100 % glutenfrei", pgFilter: "Glutenfreie Produkte", pgLabel: "Glutenfrei laut Website:",
+    gfOnly: "100 % glutenfrei laut Shop ↗", gfOnlyTitle: "Steht so auf der Website des Shops – Seite öffnen",
+    certLabel: c => `Nennt Zertifizierung: ${c} ↗`, certTitle: "Steht so auf der Website des Shops – Seite öffnen",
+    shopGone: "Website zuletzt nicht erreichbar", shopChecked: d => `Links geprüft am ${d}`,
+    pg: { brot: "Brot & Brötchen", kuchen: "Kuchen & Gebäck", kekse: "Kekse & Snacks", nudeln: "Nudeln",
+      mehl: "Mehl & Backmischungen", muesli: "Müsli & Frühstück", pizza: "Pizza & Fertiggerichte", getraenke: "Bier & Getränke",
+      suesses: "Süßes & Schokolade", tiefkuehl: "Tiefkühl", sonstiges: "Sonstiges" },
+    certNames: { "Durchgestrichene Ähre": "Glutenfrei-Symbol (durchgestrichene Ähre)", "Zertifiziert glutenfrei": "Glutenfrei-Zertifikat",
+      DZG: "DZG-Lizenz" },
     shopTags: {
       "eigener-webshop": "Onlineshop", onlineshop: "Onlineshop", "baeckerei-konditorei": "Bäckerei/Konditorei",
       "geschaeft-lagerverkauf": "Geschäft/Lagerverkauf", hersteller: "Hersteller", brauerei: "Brauerei", "cafe-bistro": "Café/Bistro",
@@ -130,6 +139,15 @@ const I18N = {
     sf_online: "Online", sf_local: "In store", sf_bw: "Baden-Württemberg",
     shopsCount: n => n === 1 ? "1 shop" : `${n} shops`, shopsNone: "No shops for this selection.",
     toShop: "Go to online shop ↗", shopWeb: "Website ↗", shopSrc: "Recommendation on zoeliakie-austausch.de ↗",
+    sf_gf_only: "100 % gluten-free", pgFilter: "Gluten-free products", pgLabel: "Gluten-free per website:",
+    gfOnly: "100 % gluten-free per the shop ↗", gfOnlyTitle: "Stated on the shop's own website – open the page",
+    certLabel: c => `Names a certification: ${c} ↗`, certTitle: "Stated on the shop's own website – open the page",
+    shopGone: "Website not reachable at last check", shopChecked: d => `Links checked on ${d}`,
+    pg: { brot: "Bread & rolls", kuchen: "Cakes & pastries", kekse: "Biscuits & snacks", nudeln: "Pasta",
+      mehl: "Flour & baking mixes", muesli: "Cereals & breakfast", pizza: "Pizza & ready meals", getraenke: "Beer & drinks",
+      suesses: "Sweets & chocolate", tiefkuehl: "Frozen", sonstiges: "Other" },
+    certNames: { "Durchgestrichene Ähre": "Crossed grain symbol", "Zertifiziert glutenfrei": "Gluten-free certificate",
+      DZG: "DZG licence", "Zöliakie Austria": "Coeliac Austria" },
     shopTags: {
       "eigener-webshop": "Online shop", onlineshop: "Online shop", "baeckerei-konditorei": "Bakery/Pastry shop",
       "geschaeft-lagerverkauf": "Store/Factory outlet", hersteller: "Manufacturer", brauerei: "Brewery", "cafe-bistro": "Café/Bistro",
@@ -902,10 +920,16 @@ document.querySelectorAll("[data-lang]").forEach(b => {
 const shopsDlg = $("#shops");
 let SHOPS = null, SHOPS_META = {}, shopsLoading = null, ignoreShopPop = false, shopsClosingByNav = false;
 const shopActive = new Set();
-const SHOP_FILTERS = [{ id: "online", test: s => s.online }, { id: "local", test: s => s.local }, { id: "bw", test: s => s.bw }];
-const shopTagLabels = s => [...new Set((s.tags || []).map(t => T.shopTags[t]).filter(Boolean))];
+let shopPg = null;  // the product filter: one group key or null
 const countryName = c => (c && T.countries[c]) || c || "";
 const httpUrl = u => /^https?:\/\//i.test(u || "") ? u : null;
+// "100 % glutenfrei" and a certification are shown only with the page that says so (from the shop check)
+const shopGfOnly = s => s.gf_only === true && httpUrl(s.gf_only_url);
+const shopCert = s => s.cert && httpUrl(s.cert_url) ? s.cert : null;
+const shopPgs = s => (s.products || []).filter(k => T.pg[k]);
+const SHOP_FILTERS = [{ id: "online", test: s => s.online }, { id: "local", test: s => s.local }, { id: "bw", test: s => s.bw },
+  { id: "gf_only", test: s => !!shopGfOnly(s) }];
+const shopTagLabels = s => [...new Set((s.tags || []).map(t => T.shopTags[t]).filter(Boolean))];
 function loadShops() {
   shopsLoading ??= fetch("data/shops.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw r; return r.json(); })
@@ -913,6 +937,7 @@ function loadShops() {
       SHOPS_META = d;
       SHOPS = (d.shops || []).slice().sort((a, b) => a.n.localeCompare(b.n, LANG));
       $("#shops-n").textContent = SHOPS.length;
+      renderShopPgs();
     })
     .catch(e => { shopsLoading = null; throw e; });
   return shopsLoading;
@@ -926,28 +951,56 @@ function shopHtml(s) {
     primary ? `<a class="btn primary small" target="_blank" rel="noopener" href="${esc(primary)}">${esc(T.toShop)}</a>` : "",
     web ? `<a class="btn small" target="_blank" rel="noopener" href="${esc(web)}">${esc(T.shopWeb)}</a>` : "",
   ].join("");
+  const pgs = shopPgs(s), cert = shopCert(s);
+  const claims = [
+    shopGfOnly(s) ? `<a class="badge gf-only" target="_blank" rel="noopener" href="${esc(s.gf_only_url)}" title="${esc(T.gfOnlyTitle)}">${esc(T.gfOnly)}</a>` : "",
+    cert ? `<a class="badge cert" target="_blank" rel="noopener" href="${esc(s.cert_url)}" title="${esc(T.certTitle)}">${esc(T.certLabel(
+      cert.split(", ").map(c => T.certNames[c] || c).join(", ")))}</a>` : "",
+  ].join("");
+  const checked = s.checked && !isNaN(new Date(s.checked)) ? new Date(s.checked).toLocaleDateString(LANG) : "";
   return `<li class="shop">
     <h3>${esc(s.n)}</h3>
     ${place ? `<p class="shop-place">${esc(place)}</p>` : ""}
     <div class="tags">${shopTagLabels(s).map(l => `<span class="badge">${esc(l)}</span>`).join("")}</div>
+    ${claims ? `<div class="claims">${claims}</div>` : ""}
+    ${pgs.length ? `<p class="pgs"><span class="pgs-label">${esc(T.pgLabel)}</span> ${pgs.map(k =>
+      `<span class="pg${k === shopPg ? " on" : ""}">${esc(T.pg[k])}</span>`).join("")}</p>` : ""}
     ${links ? `<div class="actions">${links}</div>` : ""}
+    ${s.gone ? `<p class="shop-gone">${esc(T.shopGone)}${checked ? ` · ${esc(T.shopChecked(checked))}` : ""}</p>` : ""}
     ${httpUrl(s.src) ? `<a class="src-link" target="_blank" rel="noopener" href="${esc(s.src)}">${esc(T.shopSrc)}</a>` : ""}
   </li>`;
 }
+// product filter: one chip per group that at least one shop has, with its count; tap again to clear
+function renderShopPgs() {
+  const box = $("#shop-pgs");
+  const n = k => SHOPS.filter(s => shopPgs(s).includes(k)).length;
+  const keys = Object.keys(T.pg).filter(k => n(k));
+  box.hidden = !keys.length;
+  box.innerHTML = keys.map(k => `<button type="button" class="chip" data-pg="${k}" aria-pressed="${k === shopPg}">${esc(T.pg[k])}<span class="n">${n(k)}</span></button>`).join("");
+}
+$("#shop-pgs").addEventListener("click", e => {
+  const b = e.target.closest("[data-pg]");
+  if (!b) return;
+  shopPg = shopPg === b.dataset.pg ? null : b.dataset.pg;
+  $("#shop-pgs").querySelectorAll("[data-pg]").forEach(x => x.setAttribute("aria-pressed", x.dataset.pg === shopPg));
+  renderShops();
+});
 function renderShops() {
   const list = $("#shop-list");
   if (!SHOPS) { list.innerHTML = `<li class="skeleton" aria-hidden="true"><span></span><span></span></li>`.repeat(3); return; }
   const q = norm($("#sq").value.trim());
   const fs = SHOP_FILTERS.filter(f => shopActive.has(f.id));
-  const items = SHOPS.filter(s => fs.every(f => f.test(s)) && (!q || prefixMatch(
-    s._hay ??= words(`${s.n} ${s.zip || ""} ${s.city || ""} ${countryName(s.country)} ${s.country || ""} ${shopTagLabels(s).join(" ")}`), q)));
+  const items = SHOPS.filter(s => fs.every(f => f.test(s)) && (!shopPg || shopPgs(s).includes(shopPg)) && (!q || prefixMatch(
+    s._hay ??= words(`${s.n} ${s.zip || ""} ${s.city || ""} ${countryName(s.country)} ${s.country || ""} ${shopTagLabels(s).join(" ")} ${shopPgs(s).map(k => T.pg[k]).join(" ")}`), q)));
   const upd = SHOPS_META.updated && !isNaN(new Date(SHOPS_META.updated)) ? ` · ${T.updated}: ${new Date(SHOPS_META.updated).toLocaleDateString(LANG)}` : "";
   $("#shops-count").textContent = T.shopsCount(items.length) + upd;
   list.innerHTML = items.length ? items.map(shopHtml).join("")
     : `<li class="empty"><p>${esc(T.shopsNone)}</p><button type="button" class="btn" id="shops-reset">${esc(T.resetFilters)}</button></li>`;
   $("#shops-reset")?.addEventListener("click", () => {
     shopActive.clear();
+    shopPg = null;
     $("#shop-filters").querySelectorAll("[data-sf]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    $("#shop-pgs").querySelectorAll("[data-pg]").forEach(b => b.setAttribute("aria-pressed", "false"));
     $("#sq").value = "";
     renderShops();
   });

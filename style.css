@@ -327,3 +327,17 @@ dialog.shops {
 .shop .tags .badge { margin: 0; }
 .shop .actions { margin: 10px 0 0; }
 .shop .src-link { font-size: 12px; }
+.shop-pgs {
+  display: flex; gap: 8px; margin: 8px -12px 0 -16px; padding: 0 12px 0 16px; overflow-x: auto; scrollbar-width: none;
+}
+.shop-pgs::-webkit-scrollbar { display: none; }
+.shop-pgs .chip { box-shadow: none; min-height: 34px; font-size: 13px; padding: 0 11px; }
+.shop .claims { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.shop .claims .badge { margin: 0; text-decoration: none; font-weight: 600; padding: 3px 10px; }
+.badge.gf-only { background: var(--t-high); color: var(--fg); }
+.badge.cert { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-weight: 500; }
+.shop .pgs { margin: 8px 0 0; font-size: 13px; line-height: 1.9; }
+.shop .pgs-label { color: var(--muted); margin-right: 2px; }
+.shop .pg { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 0 0; line-height: 22px; white-space: nowrap; }
+.shop .pg.on { border-color: var(--brand); background: var(--t-high); }
+.shop-gone { margin: 8px 0 0; font-size: 13px; color: var(--t-bad-fg); }
