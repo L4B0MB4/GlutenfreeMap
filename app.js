@@ -256,6 +256,8 @@ $("#toast").addEventListener("click", () => ($("#toast").hidden = true));
 
 /* ---------- map ---------- */
 const BW = [48.66, 9.0];
+const GERMANY = [51.1, 10.4];
+let MULTI_REGION = false;
 const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.5 }).setView(BW, 7.5);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -1067,6 +1069,7 @@ async function load() {
     const regions = await fetch("data/regions.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r; return r.json(); });
     const files = await Promise.all(Object.keys(regions).map(k => fetch(`data/${k}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw r; return r.json(); })));
     PLACES = files.flatMap(f => f.places);
+    MULTI_REGION = Object.values(regions).filter(r => r.count > 0).length > 1;
     META = files[0] || {};
     const cov = files.reduce((acc, f) => {
       for (const [k, v] of Object.entries(f.coverage || {})) acc[k] = (acc[k] || 0) + v;
@@ -1087,6 +1090,7 @@ async function load() {
   render();
   const m = location.hash.match(/p=(\d+)/);
   const deep = m && BY_ID.get(+m[1]);
+  if (MULTI_REGION && !deep) map.setView(GERMANY, 6);  // more than Baden-Württemberg on the map
   if (deep) {
     history.replaceState(null, "", location.pathname + location.search);
     openDetail(deep, { fly: true });
