@@ -11,7 +11,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body data-sheet="peek">
   <div id="map" role="region" data-i18n-label="mapLabel"></div>
@@ -54,6 +54,11 @@
         </label>
       </div>
       <button type="button" class="legend-row" id="legend-row" data-i18n-title="legendMore"></button>
+      <button type="button" class="shops-row" id="shops-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1l-1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L3 8a1 1 0 0 1 1-1h3Zm2 0h6V6a3 3 0 0 0-6 0v1Zm-2 3v2h2v-2H7Zm8 0v2h2v-2h-2Z"/></svg>
+        <span data-i18n="shopsBtn"></span><span class="n" id="shops-n"></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6Z"/></svg>
+      </button>
       <div id="where" class="where" hidden>
         <p class="where-title" data-i18n="whereTitle"></p>
         <button type="button" class="btn primary near" id="near-btn">
@@ -86,6 +91,25 @@
     </form>
   </dialog>
 
+  <dialog id="shops" class="shops" aria-labelledby="shops-title">
+    <div class="shops-head">
+      <div class="shops-top">
+        <h2 id="shops-title" data-i18n="shopsTitle" tabindex="-1" autofocus></h2>
+        <button type="button" class="icon-btn flat" id="shops-close" data-i18n-title="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z"/></svg>
+        </button>
+      </div>
+      <div class="search shops-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="sq" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false" data-i18n-ph="shopsSearch" data-i18n-label="shopsSearch">
+      </div>
+      <div class="shop-filters" id="shop-filters" role="group" data-i18n-label="filters"></div>
+    </div>
+    <p class="warn shops-note" data-i18n="shopsNote"></p>
+    <p class="muted shops-meta" id="shops-count" aria-live="polite"></p>
+    <ul class="shop-list" id="shop-list"></ul>
+  </dialog>
+
   <dialog id="consent" class="consent" aria-labelledby="consent-title">
     <form method="dialog">
       <h2 id="consent-title" data-i18n="consentTitle"></h2>
@@ -98,6 +122,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Offline support. Network-first for everything of our own, so new data and new site versions show up
 // on the next visit; the cache is only the fallback when offline.
-const CACHE = "gf-v7";
+const CACHE = "gf-v10";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(

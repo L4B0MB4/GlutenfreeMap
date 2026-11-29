@@ -27,6 +27,9 @@ const I18N = {
     grpUp: "Spricht dafür", grpDown: "Spricht dagegen", grpNeutral: "Weitere Hinweise",
     effUp: "erhöht die Sicherheit", effDown: "senkt die Sicherheit", effNeutral: "ohne Einfluss",
     owner: "Antwort des Betriebs:", onSite: "Auf der Website ansehen ↗", quoteFrom: "Von der Website", fromOsm: "Aus OpenStreetMap", onOsm: "In OpenStreetMap ansehen ↗",
+    refFrom: { "google-reviews": n => `Aus ${n === 1 ? "1 Google-Rezension" : n + " Google-Rezensionen"} – auf Google Maps ansehen ↗`,
+      "google-maps": () => "Aus dem Google-Maps-Eintrag – ansehen ↗", "apple-maps": () => "Aus dem Apple-Karten-Eintrag – ansehen ↗",
+      "bing-maps": () => "Aus dem Bing-Maps-Eintrag – ansehen ↗" },
     baseText: (b, l) => `Startwert ${b} % für „${l}“. Die Hinweise unten verschieben ihn nach oben oder unten.`,
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], ohTitle: "Öffnungszeiten", ohNote: "Laut OpenStreetMap – kann veraltet sein.",
     ohClosedDay: "geschlossen", ohUnknown: "Unbekanntes Format, Originalangabe:",
@@ -34,8 +37,18 @@ const I18N = {
     opensAt: t => `Geschlossen · öffnet um ${t} Uhr`, opensTomorrow: t => `Geschlossen · öffnet morgen ${t} Uhr`,
     opensDay: (d, t) => `Geschlossen · öffnet ${d} ${t} Uhr`,
     openShort: t => `geöffnet bis ${t}`, closedShort: "geschlossen",
+    shopsBtn: "Online-Shops & Geschäfte", shopsTitle: "Online-Shops & Geschäfte", shopsSearch: "Shop, Ort oder Kategorie",
+    shopsNote: "Diese Liste beruht auf Empfehlungen von Mitgliedern der Community „Zöliakie Austausch“. Sie ist keine Sicherheitsprüfung – bitte Zertifizierung und Kennzeichnung (z. B. das Glutenfrei-Symbol) selbst prüfen.",
+    sf_online: "Online", sf_local: "Vor Ort", sf_bw: "Baden-Württemberg",
+    shopsCount: n => n === 1 ? "1 Shop" : `${n} Shops`, shopsNone: "Keine Shops für diese Auswahl.",
+    toShop: "Zum Onlineshop ↗", shopWeb: "Website ↗", shopSrc: "Empfehlung auf zoeliakie-austausch.de ↗",
+    shopTags: {
+      "eigener-webshop": "Onlineshop", onlineshop: "Onlineshop", "baeckerei-konditorei": "Bäckerei/Konditorei",
+      "geschaeft-lagerverkauf": "Geschäft/Lagerverkauf", hersteller: "Hersteller", brauerei: "Brauerei", "cafe-bistro": "Café/Bistro",
+    },
+    countries: {},
     summaryTitle: "Was Rezensionen sagen", aiTag: "KI-Zusammenfassung",
-    summaryNote: "Google-Rezensionen, automatisch von einer lokalen KI (Qwen3) in eigenen Worten zusammengefasst – kann Fehler enthalten.",
+    summaryNote: "Zusammenfassung von Gästebewertungen – kann Fehler enthalten.",
     consentTitle: "Bitte kurz lesen", consentOk: "Verstanden",
     consentText: "Diese Karte wertet Rezensionen, Speisekarten und OpenStreetMap automatisch aus. Die Prozentzahlen und Texte beruhen auf Erfahrungen anderer Gäste und sind keine Garantie in irgendeiner Form – weder dafür, dass ein Lokal glutenfrei kocht, noch dass es für Zöliakie sicher ist.",
     consentAi: "Die Zusammenfassungen der Rezensionen schreibt ein kleines KI-Modell, das lokal läuft. Es kann sich irren oder Dinge falsch gewichten.",
@@ -102,6 +115,9 @@ const I18N = {
     grpUp: "In favour", grpDown: "Against", grpNeutral: "Other signals",
     effUp: "raises the safety", effDown: "lowers the safety", effNeutral: "no effect",
     owner: "Reply from the business:", onSite: "See it on the website ↗", quoteFrom: "From the website", fromOsm: "From OpenStreetMap", onOsm: "See it on OpenStreetMap ↗",
+    refFrom: { "google-reviews": n => n === 1 ? "From 1 Google review – see it on Google Maps ↗" : `From ${n} Google reviews – see them on Google Maps ↗`,
+      "google-maps": () => "From the Google Maps listing – see it ↗", "apple-maps": () => "From the Apple Maps listing – see it ↗",
+      "bing-maps": () => "From the Bing Maps listing – see it ↗" },
     baseText: (b, l) => `Starting value ${b} % for “${l}”. The signals below move it up or down.`,
     days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], ohTitle: "Opening hours", ohNote: "According to OpenStreetMap – may be out of date.",
     ohClosedDay: "closed", ohUnknown: "Unrecognised format, original entry:",
@@ -109,8 +125,20 @@ const I18N = {
     opensAt: t => `Closed · opens at ${t}`, opensTomorrow: t => `Closed · opens tomorrow ${t}`,
     opensDay: (d, t) => `Closed · opens ${d} ${t}`,
     openShort: t => `open until ${t}`, closedShort: "closed",
+    shopsBtn: "Online shops & stores", shopsTitle: "Online shops & stores", shopsSearch: "Shop, town or category",
+    shopsNote: "This list is based on recommendations from members of the “Zöliakie Austausch” community. It is not a safety check – please check certification and labelling (e.g. the gluten-free symbol) yourself.",
+    sf_online: "Online", sf_local: "In store", sf_bw: "Baden-Württemberg",
+    shopsCount: n => n === 1 ? "1 shop" : `${n} shops`, shopsNone: "No shops for this selection.",
+    toShop: "Go to online shop ↗", shopWeb: "Website ↗", shopSrc: "Recommendation on zoeliakie-austausch.de ↗",
+    shopTags: {
+      "eigener-webshop": "Online shop", onlineshop: "Online shop", "baeckerei-konditorei": "Bakery/Pastry shop",
+      "geschaeft-lagerverkauf": "Store/Factory outlet", hersteller: "Manufacturer", brauerei: "Brewery", "cafe-bistro": "Café/Bistro",
+    },
+    countries: { Deutschland: "Germany", "Österreich": "Austria", Niederlande: "Netherlands", Schweiz: "Switzerland",
+      Tschechien: "Czechia", Italien: "Italy", Frankreich: "France", Belgien: "Belgium", Luxemburg: "Luxembourg", Polen: "Poland",
+      "Dänemark": "Denmark", Spanien: "Spain", Ungarn: "Hungary", Slowenien: "Slovenia", Kroatien: "Croatia" },
     summaryTitle: "What reviews say", aiTag: "AI summary",
-    summaryNote: "Google reviews, summarized automatically by a local AI model (Qwen3) in its own words – may contain mistakes.",
+    summaryNote: "Summary of guest reviews – may contain mistakes.",
     consentTitle: "Please read first", consentOk: "Understood",
     consentText: "This map analyses reviews, menus and OpenStreetMap automatically. The percentages and texts are based on other guests' experiences and are not a guarantee of any kind – neither that a place cooks gluten-free nor that it is safe for celiac disease.",
     consentAi: "The review summaries are written by a small AI model running locally. It can be wrong or weigh things incorrectly.",
@@ -496,22 +524,24 @@ function reasonHtml(r, p) {
   const eff = { up: "▲", down: "▼", neutral: "•" }[cls];
   const effText = { up: T.effUp, down: T.effDown, neutral: T.effNeutral }[cls];
   // OSM tags and the place's own name are already said by the label; website quotes come with a deep link
+  // every reason links to its source: quotes (website, OSM, partner lists) to the page, Google/Apple/Bing
+  // texts (never quoted) to the place's listing there, with how many texts back the reason
   const showQuotes = !/^osm_|^name_gf$/.test(r.signal);
+  const a = (u, label) => `<a class="src-link" target="_blank" rel="noopener" href="${esc(u)}">${esc(label)}</a>`;
+  const osmUrl = (p.links || []).find(l => l.src === "osm")?.url;
+  const linkFor = (u, src) => u ? a(u, src === "osm" ? T.onOsm : T.onSite)
+    : src === "osm" ? (osmUrl ? a(osmUrl, T.onOsm) : `<span class="src">${esc(T.fromOsm)}</span>`)
+    : src === "website" ? `<span class="src">${esc(T.quoteFrom)}</span>` : "";
   const quotes = showQuotes ? (r.examples || []).map((q, i) => {
-    const u = (r.urls || [])[i];
-    const src = (r.srcs || [])[i];
-    const osmUrl = (p.links || []).find(l => l.src === "osm")?.url;
-    const link = u ? `<a class="src-link" target="_blank" rel="noopener" href="${esc(u)}">${esc(T.onSite)}</a>`
-      : src === "osm" ? (osmUrl ? `<a class="src-link" target="_blank" rel="noopener" href="${esc(osmUrl)}">${esc(T.onOsm)}</a>` : `<span class="src">${esc(T.fromOsm)}</span>`)
-      : src === "website" ? `<span class="src">${esc(T.quoteFrom)}</span>` : "";
     const text = q.startsWith("[Betrieb] ") ? `<span class="muted">${esc(T.owner)}</span> ${esc(q.slice(10))}` : esc(q);
-    return `<blockquote><p>„${text}“</p>${link}</blockquote>`;
-  }).join("") : "";
+    return `<blockquote><p>„${text}“</p>${linkFor((r.urls || [])[i], (r.srcs || [])[i])}</blockquote>`;
+  }).join("") : [...new Set((r.srcs || []).map((s, i) => linkFor((r.urls || [])[i], s)))].map(l => `<div>${l}</div>`).join("");
+  const refs = (r.refs || []).map(f => `<div>${a(f.url, (T.refFrom[f.src] || T.refFrom["google-maps"])(f.n))}</div>`).join("");
   return `<li class="${cls}"><div class="sig">
       <span class="eff" title="${esc(effText)}"><span aria-hidden="true">${eff}</span><span class="sr">${esc(effText)}:</span></span>
       <span class="lbl">${esc(T.sig[r.signal] || r.signal)}</span>
       <span class="cnt">${esc(T.times(r.count))}</span>
-    </div>${quotes}</li>`;
+    </div>${quotes}${refs}</li>`;
 }
 function detailHtml(p) {
   const links = [];
@@ -602,6 +632,7 @@ function closeDetail() {
   else { history.replaceState(null, "", location.pathname + location.search); hideDetail(); }
 }
 window.addEventListener("popstate", e => {
+  if (shopsPop(e)) return;
   let p = BY_ID.get(e.state?.place);
   const m = !p && location.hash.match(/p=(\d+)/);  // a #p= link followed inside the page
   if (m && (p = BY_ID.get(+m[1]))) {
@@ -866,6 +897,111 @@ document.querySelectorAll("[data-lang]").forEach(b => {
     location.replace(u);
   };
 });
+
+/* ---------- online shops & stores (member recommendations from zoeliakie-austausch.de) ---------- */
+const shopsDlg = $("#shops");
+let SHOPS = null, SHOPS_META = {}, shopsLoading = null, ignoreShopPop = false, shopsClosingByNav = false;
+const shopActive = new Set();
+const SHOP_FILTERS = [{ id: "online", test: s => s.online }, { id: "local", test: s => s.local }, { id: "bw", test: s => s.bw }];
+const shopTagLabels = s => [...new Set((s.tags || []).map(t => T.shopTags[t]).filter(Boolean))];
+const countryName = c => (c && T.countries[c]) || c || "";
+const httpUrl = u => /^https?:\/\//i.test(u || "") ? u : null;
+function loadShops() {
+  shopsLoading ??= fetch("data/shops.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw r; return r.json(); })
+    .then(d => {
+      SHOPS_META = d;
+      SHOPS = (d.shops || []).slice().sort((a, b) => a.n.localeCompare(b.n, LANG));
+      $("#shops-n").textContent = SHOPS.length;
+    })
+    .catch(e => { shopsLoading = null; throw e; });
+  return shopsLoading;
+}
+function shopHtml(s) {
+  const primary = s.online ? (httpUrl(s.shop) || httpUrl(s.web)) : null;
+  const web = httpUrl(s.web) && httpUrl(s.web) !== primary ? httpUrl(s.web) : (!primary ? httpUrl(s.shop) : null);
+  const place = [[s.zip, s.city].filter(Boolean).join(" "), s.country && s.country !== "Deutschland" ? countryName(s.country) : ""]
+    .filter(Boolean).join(", ");
+  const links = [
+    primary ? `<a class="btn primary small" target="_blank" rel="noopener" href="${esc(primary)}">${esc(T.toShop)}</a>` : "",
+    web ? `<a class="btn small" target="_blank" rel="noopener" href="${esc(web)}">${esc(T.shopWeb)}</a>` : "",
+  ].join("");
+  return `<li class="shop">
+    <h3>${esc(s.n)}</h3>
+    ${place ? `<p class="shop-place">${esc(place)}</p>` : ""}
+    <div class="tags">${shopTagLabels(s).map(l => `<span class="badge">${esc(l)}</span>`).join("")}</div>
+    ${links ? `<div class="actions">${links}</div>` : ""}
+    ${httpUrl(s.src) ? `<a class="src-link" target="_blank" rel="noopener" href="${esc(s.src)}">${esc(T.shopSrc)}</a>` : ""}
+  </li>`;
+}
+function renderShops() {
+  const list = $("#shop-list");
+  if (!SHOPS) { list.innerHTML = `<li class="skeleton" aria-hidden="true"><span></span><span></span></li>`.repeat(3); return; }
+  const q = norm($("#sq").value.trim());
+  const fs = SHOP_FILTERS.filter(f => shopActive.has(f.id));
+  const items = SHOPS.filter(s => fs.every(f => f.test(s)) && (!q || prefixMatch(
+    s._hay ??= words(`${s.n} ${s.zip || ""} ${s.city || ""} ${countryName(s.country)} ${s.country || ""} ${shopTagLabels(s).join(" ")}`), q)));
+  const upd = SHOPS_META.updated && !isNaN(new Date(SHOPS_META.updated)) ? ` · ${T.updated}: ${new Date(SHOPS_META.updated).toLocaleDateString(LANG)}` : "";
+  $("#shops-count").textContent = T.shopsCount(items.length) + upd;
+  list.innerHTML = items.length ? items.map(shopHtml).join("")
+    : `<li class="empty"><p>${esc(T.shopsNone)}</p><button type="button" class="btn" id="shops-reset">${esc(T.resetFilters)}</button></li>`;
+  $("#shops-reset")?.addEventListener("click", () => {
+    shopActive.clear();
+    $("#shop-filters").querySelectorAll("[data-sf]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    $("#sq").value = "";
+    renderShops();
+  });
+}
+function shopsFailed() {
+  $("#shops-count").textContent = T.loadError;
+  $("#shop-list").innerHTML = `<li class="empty"><button type="button" class="btn primary" id="shops-retry">${esc(T.retry)}</button></li>`;
+  $("#shops-retry").onclick = () => { renderShops(); loadShops().then(renderShops, shopsFailed); };
+}
+// the shop list is a history entry too, so back / back swipe closes it
+function openShops(push = true) {
+  if (push && !history.state?.shops) history.pushState({ shops: true }, "", `${location.pathname}${location.search}#shops`);
+  if (!shopsDlg.open) { shopsDlg.showModal(); shopsDlg.scrollTop = 0; }
+  renderShops();
+  loadShops().then(renderShops, shopsFailed);
+}
+shopsDlg.addEventListener("close", () => {
+  if (shopsClosingByNav) { shopsClosingByNav = false; return; }
+  if (history.state?.shops) { ignoreShopPop = true; history.back(); }
+});
+// called first by the popstate handler; true when the event was about the shop list
+function shopsPop(e) {
+  if (ignoreShopPop) { ignoreShopPop = false; return true; }
+  if (e.state?.shops || (!e.state && location.hash === "#shops")) {
+    if (!e.state) history.replaceState({ shops: true }, "", location.href);
+    openShops(false);
+    return true;
+  }
+  if (shopsDlg.open) { shopsClosingByNav = true; shopsDlg.close(); return true; }
+  return false;
+}
+$("#shops-btn").onclick = () => openShops();
+$("#shops-close").onclick = () => shopsDlg.close();
+$("#shop-filters").innerHTML = SHOP_FILTERS.map(f =>
+  `<button type="button" class="chip" data-sf="${f.id}" aria-pressed="false">${esc(T["sf_" + f.id])}</button>`).join("");
+$("#shop-filters").addEventListener("click", e => {
+  const b = e.target.closest("[data-sf]");
+  if (!b) return;
+  shopActive.has(b.dataset.sf) ? shopActive.delete(b.dataset.sf) : shopActive.add(b.dataset.sf);
+  b.setAttribute("aria-pressed", shopActive.has(b.dataset.sf));
+  renderShops();
+});
+let sqTimer;
+$("#sq").addEventListener("input", () => { clearTimeout(sqTimer); sqTimer = setTimeout(renderShops, 150); });
+$("#sq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+setTimeout(() => loadShops().catch(() => {}), 1200);  // fills in the count on the button
+if (location.hash === "#shops") {  // deep link; after the disclaimer if that is showing
+  history.replaceState(null, "", location.pathname + location.search);
+  const consentDlg = $("#consent");
+  if (consentDlg.open) consentDlg.addEventListener("close", function h() {
+    if (!consentDlg.open) { consentDlg.removeEventListener("close", h); openShops(); }
+  });
+  else openShops();
+}
 
 /* ---------- data ---------- */
 function showLoading() {
