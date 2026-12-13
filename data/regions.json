@@ -1,82 +1,82 @@
 {
  "de-bw": {
   "name": "Baden-Württemberg",
-  "count": 2006,
-  "generated": "2026-12-13T16:56:44+00:00"
+  "count": 2009,
+  "generated": "2026-12-13T17:11:37+00:00"
  },
  "de-by": {
   "name": "Bayern",
   "count": 387,
-  "generated": "2026-12-13T16:56:45+00:00"
+  "generated": "2026-12-13T17:11:38+00:00"
  },
  "de-be": {
   "name": "Berlin",
   "count": 123,
-  "generated": "2026-12-13T16:56:46+00:00"
+  "generated": "2026-12-13T17:11:39+00:00"
  },
  "de-bb": {
   "name": "Brandenburg",
   "count": 44,
-  "generated": "2026-12-13T16:56:47+00:00"
+  "generated": "2026-12-13T17:11:40+00:00"
  },
  "de-hb": {
   "name": "Bremen",
   "count": 23,
-  "generated": "2026-12-13T16:56:48+00:00"
+  "generated": "2026-12-13T17:11:41+00:00"
  },
  "de-hh": {
   "name": "Hamburg",
   "count": 82,
-  "generated": "2026-12-13T16:56:49+00:00"
+  "generated": "2026-12-13T17:11:42+00:00"
  },
  "de-he": {
   "name": "Hessen",
   "count": 161,
-  "generated": "2026-12-13T16:56:50+00:00"
+  "generated": "2026-12-13T17:11:43+00:00"
  },
  "de-mv": {
   "name": "Mecklenburg-Vorpommern",
   "count": 93,
-  "generated": "2026-12-13T16:56:51+00:00"
+  "generated": "2026-12-13T17:11:44+00:00"
  },
  "de-ni": {
   "name": "Niedersachsen",
   "count": 220,
-  "generated": "2026-12-13T16:56:51+00:00"
+  "generated": "2026-12-13T17:11:45+00:00"
  },
  "de-nw": {
   "name": "Nordrhein-Westfalen",
   "count": 296,
-  "generated": "2026-12-13T16:56:52+00:00"
+  "generated": "2026-12-13T17:11:46+00:00"
  },
  "de-rp": {
   "name": "Rheinland-Pfalz",
   "count": 73,
-  "generated": "2026-12-13T16:56:53+00:00"
+  "generated": "2026-12-13T17:11:47+00:00"
  },
  "de-sl": {
   "name": "Saarland",
   "count": 26,
-  "generated": "2026-12-13T16:56:54+00:00"
+  "generated": "2026-12-13T17:11:48+00:00"
  },
  "de-sn": {
   "name": "Sachsen",
   "count": 100,
-  "generated": "2026-12-13T16:56:54+00:00"
+  "generated": "2026-12-13T17:11:48+00:00"
  },
  "de-st": {
   "name": "Sachsen-Anhalt",
   "count": 37,
-  "generated": "2026-12-13T16:56:55+00:00"
+  "generated": "2026-12-13T17:11:49+00:00"
  },
  "de-sh": {
   "name": "Schleswig-Holstein",
   "count": 109,
-  "generated": "2026-12-13T16:56:56+00:00"
+  "generated": "2026-12-13T17:11:50+00:00"
  },
  "de-th": {
   "name": "Thüringen",
   "count": 46,
-  "generated": "2026-12-13T16:56:57+00:00"
+  "generated": "2026-12-13T17:11:51+00:00"
  }
 }
